@@ -23,9 +23,15 @@ $categories = getCategories($pdo);
 
     <h1>Liste des plantes</h1>
 
+    <a href="ajouter.php">Ajouter une plante</a>
+
+    <?php if (($_GET['message'] ?? '') === 'ajout'): ?>
+        <p style="color: green;">Plante ajoutée avec succès.</p>
+    <?php endif; ?>
+
     <form method="GET">
         <input type="text" name="recherche" placeholder="Rechercher">
-        
+
         <select name="categorie_id">
             <option value="0">Toutes les catégories</option>
 

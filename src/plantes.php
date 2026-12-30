@@ -34,3 +34,14 @@ function rechercherPlantes($pdo, $recherche)
 
     return $resultat->fetchAll(PDO::FETCH_ASSOC);
 }
+
+
+function ajouterPlante($pdo, $nom, $prix, $stock, $seuil, $categorieId)
+{
+    $sql = "INSERT INTO plante (nom, prix_vente, stock, seuil_alerte, categorie_id)
+            VALUES (?, ?, ?, ?, ?)";
+
+    $resultat = $pdo->prepare($sql);
+
+    return $resultat->execute([$nom, $prix, $stock, $seuil, $categorieId]);
+}
